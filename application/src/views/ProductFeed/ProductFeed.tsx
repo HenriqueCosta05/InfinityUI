@@ -3,15 +3,16 @@ import Skeleton from "@mui/material/Skeleton";
 import type { Product } from "@/@types/product";
 import { ProductCard } from "@/components/ProductCard/ProductCard";
 import { fetchProductChunk } from "@/data/chunkFetcher";
-import { useVirtualizer } from "@/hooks/useVirtualizer";
+import { useGridVirtualizer } from "@/hooks/useGridVirtualizer";
 import {
-  ProductFeedRow,
+  ProductFeedGridRow,
   ProductFeedTrack,
   ProductFeedViewport,
 } from "@/views/ProductFeed/ProductFeed.style";
 
 const TOTAL_PRODUCTS = 1_000_000;
-const CARD_HEIGHT = 96;
+const ROW_HEIGHT = 96;
+const MIN_COLUMN_WIDTH = 280;
 const SEED = 1;
 
 export const ProductFeed = () => {
@@ -19,22 +20,22 @@ export const ProductFeed = () => {
   const [productsByIndex, setProductsByIndex] = useState<Map<number, Product>>(
     new Map(),
   );
-  const { virtualItems, totalSize } = useVirtualizer({
+  const { virtualRows, totalSize, columnCount } = useGridVirtualizer({
     count: TOTAL_PRODUCTS,
-    itemSize: CARD_HEIGHT,
+    rowHeight: ROW_HEIGHT,
+    minColumnWidth: MIN_COLUMN_WIDTH,
     scrollElementRef,
   });
 
   useEffect(() => {
-    if (virtualItems.length === 0) return;
+    if (virtualRows.length === 0) return;
 
-    const missing = virtualItems.filter(
-      (item) => !productsByIndex.has(item.index),
-    );
+    const indices = virtualRows.flatMap((row) => row.itemIndices);
+    const missing = indices.filter((index) => !productsByIndex.has(index));
     if (missing.length === 0) return;
 
-    const offset = missing[0]!.index;
-    const limit = missing[missing.length - 1]!.index - offset + 1;
+    const offset = missing[0]!;
+    const limit = missing[missing.length - 1]! - offset + 1;
     let cancelled = false;
 
     fetchProductChunk({
@@ -54,7 +55,7 @@ export const ProductFeed = () => {
     return () => {
       cancelled = true;
     };
-  }, [virtualItems, productsByIndex]);
+  }, [virtualRows, productsByIndex]);
 
   return (
     <ProductFeedViewport
@@ -62,22 +63,23 @@ export const ProductFeed = () => {
       data-testid="product-feed-viewport"
     >
       <ProductFeedTrack totalSize={totalSize}>
-        {virtualItems.map((item) => {
-          const product = productsByIndex.get(item.index);
-          return (
-            <ProductFeedRow
-              key={item.index}
-              start={item.start}
-              size={item.size}
-            >
-              {product ? (
-                <ProductCard product={product} />
+        {virtualRows.map((row) => (
+          <ProductFeedGridRow
+            key={row.index}
+            start={row.start}
+            size={row.size}
+            columnCount={columnCount}
+          >
+            {row.itemIndices.map((index) => {
+              const product = productsByIndex.get(index);
+              return product ? (
+                <ProductCard key={index} product={product} />
               ) : (
-                <Skeleton variant="rectangular" height="100%" />
-              )}
-            </ProductFeedRow>
-          );
-        })}
+                <Skeleton key={index} variant="rectangular" height="100%" />
+              );
+            })}
+          </ProductFeedGridRow>
+        ))}
       </ProductFeedTrack>
     </ProductFeedViewport>
   );

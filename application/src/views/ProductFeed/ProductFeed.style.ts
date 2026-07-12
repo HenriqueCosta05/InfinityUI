@@ -18,13 +18,20 @@ export const ProductFeedTrack = styled(Box, {
   width: "100%",
 }));
 
-export const ProductFeedRow = styled(Box, {
-  name: "ProductFeedRow",
-  shouldForwardProp: (prop) => prop !== "start" && prop !== "size",
-})<{ start: number; size: number }>(({ start, size }) => ({
-  position: "absolute",
-  top: start,
-  left: 0,
-  width: "100%",
-  height: size,
-}));
+export const ProductFeedGridRow = styled(Box, {
+  name: "ProductFeedGridRow",
+  shouldForwardProp: (prop) =>
+    prop !== "start" && prop !== "size" && prop !== "columnCount",
+})<{ start: number; size: number; columnCount: number }>(
+  ({ theme, start, size, columnCount }) => ({
+    position: "absolute",
+    top: start,
+    left: 0,
+    width: "100%",
+    height: size,
+    display: "grid",
+    gridTemplateColumns: `repeat(${columnCount}, 1fr)`,
+    gap: theme.spacing(1),
+    boxSizing: "border-box",
+  }),
+);

@@ -22,8 +22,9 @@ what's still open).
 - Responsibility: compute which items are in/near viewport, track scroll
   offset, expose total-content height/width for scrollbar accuracy
 - Location: `application/src/hooks/` (flat hooks folder, per project layout convention)
-- Key files: `useVirtualizer.ts` — windowing math and overscan;
-  `measurementCache.ts` — WeakMap-based cache for variable-height items (Phase 2)
+- Key files: `useVirtualizer.ts` — windowing math, overscan, variable-height
+  measurement cache (Fenwick-tree-backed, `fenwickTree.ts`); `useGridVirtualizer.ts`
+  — wraps `useVirtualizer` to add responsive multi-column row layout
 - Depends on: nothing (framework-agnostic core), consumed by all surfaces below
 
 ### Mock data layer
@@ -38,8 +39,8 @@ what's still open).
 
 ### Product feed
 
-- Responsibility: infinite virtualized list of products, fixed-size cards in
-  Phase 1 (single column), grid/multi-column in Phase 2
+- Responsibility: infinite virtualized grid of products; column count derives
+  from viewport width (`useGridVirtualizer`), rows are the virtualized unit
 - Location: `application/src/views/ProductFeed/` (view) and
   `application/src/components/ProductCard/` (row component), per flat
   type-based layout convention
