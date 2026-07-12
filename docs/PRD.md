@@ -69,7 +69,7 @@ Key principle: **nothing renders that isn't visible.** DOM node count stays boun
 - React Compiler (babel-plugin-react-compiler)
 - TypeScript strict
 - Vite (fast iteration for demo/perf work)
-- Zustand or Jotai for scoped state (avoid Redux global-tree re-render risk) — decide in Phase 2
+- Zustand for scoped state (avoid Redux global-tree re-render risk) — decided Phase 2, see [architecture-and-walkthrough.md](architecture-and-walkthrough.md#zustand-for-scoped-feature-state)
 - Vitest + React Testing Library for logic; Playwright for scroll/perf smoke tests
 - Custom virtualization core (no react-window dependency — build to demonstrate understanding, may reference prior art)
 - [React-TimeMachine](https://github.com/HenriqueCosta05/React-TimeMachine) — dev-time Fiber/DOM/network recorder + deterministic replay, wired in Phase 3 for bug repro and as a Fiber-depth showcase

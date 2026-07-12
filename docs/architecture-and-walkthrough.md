@@ -104,6 +104,22 @@ what's still open).
   tree including the unrelated product feed — the exact perf trap this
   project is built to avoid
 
+### Zustand for scoped feature state
+
+- **Choice**: Zustand, one store per feature (starting with the cart)
+- **Alternatives considered**: Jotai (atom-per-item model), extending the
+  existing Redux Toolkit store with feature slices
+- **Why**: Zustand stores need no provider, subscribe via plain selector
+  hooks (`useCartStore((s) => s.quantities.size)`), and only re-render
+  components that read the slice of state that changed — a component that
+  never calls the hook (e.g. the product feed) cannot re-render from a cart
+  update, which is enforced structurally rather than by convention. Jotai's
+  atom-per-item granularity is more machinery than this project's cart
+  needs (line items are keyed by product id in one `Map`, not modeled as
+  independent atoms). Redux Toolkit stays reserved for RTK Query/API state,
+  per the existing hybrid-stack decision — adding feature slices there would
+  reintroduce the single-store re-render risk this decision exists to avoid.
+
 ## User journeys
 
 ### Browsing products at scale
