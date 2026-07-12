@@ -9,12 +9,12 @@ See `docs/PRD.md` for full context.
 - [x] Set up Vitest + React Testing Library (renderWithProviders helper)
 - [x] Wire MUI theme (JSON tokens) + Redux Toolkit store + react-i18next (chrome/layout only, per hybrid decision)
 - [x] Husky + lint-staged pre-commit gate, Prettier
-- [ ] Set up Playwright for scroll/perf smoke tests
+- [x] Set up Playwright for scroll/perf smoke tests
 - [x] Build mock data generator (seeded, deterministic, up to 1M+ products)
 - [x] Build chunked async fetch simulation (paginated, not one giant array)
 - [x] Build core `useVirtualizer` hook (fixed-height, vertical list, overscan)
 - [x] Build infinite product grid using core virtualizer (first proof surface)
-- [ ] Verify: DOM node count stays bounded as dataset scales 1k → 1M
+- [x] Verify: DOM node count stays bounded as dataset scales 1k → 1M
 
 ## Phase 2 — Breadth
 
@@ -36,6 +36,7 @@ See `docs/PRD.md` for full context.
 - [ ] Bidirectional infinite scroll (scroll-up loads earlier items, anchor scroll position)
 - [ ] Benchmark suite: naive (non-virtualized) vs infinite engine at N = 1k/10k/100k/1M
 - [ ] Benchmark write-up with numbers/graphs
+- [ ] Integrate React-TimeMachine (`@henriquecosta/react-debugmachine`, https://github.com/HenriqueCosta05/React-TimeMachine) for Fiber/DOM/network recording + deterministic replay of scroll sessions
 
 ## Phase 4 — Showcase
 

@@ -1,7 +1,8 @@
 # Testing
 
 Status: Phase 1 unit/integration tests are landing incrementally; Playwright
-e2e is not wired up yet. See [TODO.md](../TODO.md) for what's still open.
+is wired up with a scroll/DOM-bound smoke test. See [TODO.md](../TODO.md) for
+what's still open.
 
 ## Frameworks
 
@@ -22,16 +23,16 @@ npm test -- <pattern> # single file/suite
 
 | Area | Location | Coverage notes |
 |---|---|---|
-| `useVirtualizer` core | `application/src/hooks/useVirtualizer.test.ts` | windowing math, overscan, bounded window at scale — written; variable-height measurement cache — not yet written (Phase 2) |
+| `useVirtualizer` core | `application/src/hooks/useVirtualizer.test.ts` | windowing math, overscan, window size invariant across count = 1k/10k/100k/1M — written; variable-height measurement cache — not yet written (Phase 2) |
 | Mock data generator | `application/src/data/generator.test.ts`, `application/src/data/chunkFetcher.test.ts` | determinism (same seed → same output), chunk clamping/`hasMore` boundaries — written |
-| Product feed | `application/src/App.test.tsx` | renders first products from the feed — written; render count stays bounded as dataset scales — not yet written |
+| Product feed | `application/src/App.test.tsx`, `application/src/views/ProductFeed/ProductFeed.test.tsx` | renders first products from the feed; DOM row count stays bounded at 1,000,000-item scale — written |
 | Cart | `application/test/features/cart/` | add/remove at scale doesn't re-render product feed — not yet written |
 | Search | `application/test/features/search/` | debounce, request cancellation on stale query — not yet written |
-| Scroll/perf smoke | Playwright, `application/e2e/` | sustained scroll through 1M-item feed stays ≥50fps p95 — not yet written |
+| Scroll/perf smoke | Playwright, `application/e2e/scroll.spec.ts` | deep scroll keeps viewport DOM node count bounded (<150) and unmounts scrolled-past items — written; sustained-scroll fps p95 measurement — not yet written (Phase 3, needs Perf HUD) |
 
 ## Known gaps
 
-- Nothing implemented yet — repo is pre-code (see [README.md](../README.md))
+- Playwright fps/perf measurement not wired up yet — current e2e coverage is DOM-bound/correctness only (see [TODO.md](../TODO.md))
 - No visual regression testing planned — DESIGN.md compliance checked
   manually, not automated
 - No accessibility audit tooling wired in; baseline keyboard/ARIA checked

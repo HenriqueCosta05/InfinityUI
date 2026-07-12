@@ -72,6 +72,7 @@ Key principle: **nothing renders that isn't visible.** DOM node count stays boun
 - Zustand or Jotai for scoped state (avoid Redux global-tree re-render risk) — decide in Phase 2
 - Vitest + React Testing Library for logic; Playwright for scroll/perf smoke tests
 - Custom virtualization core (no react-window dependency — build to demonstrate understanding, may reference prior art)
+- [React-TimeMachine](https://github.com/HenriqueCosta05/React-TimeMachine) — dev-time Fiber/DOM/network recorder + deterministic replay, wired in Phase 3 for bug repro and as a Fiber-depth showcase
 
 ## 7. Success Metrics
 
@@ -101,6 +102,7 @@ Key principle: **nothing renders that isn't visible.** DOM node count stays boun
 - Perf HUD + Web Vitals capture
 - Benchmark suite (naive vs infinite, multiple N)
 - Bidirectional infinite scroll (scroll up loads earlier items)
+- Integrate [React-TimeMachine](https://github.com/HenriqueCosta05/React-TimeMachine) (`@henriquecosta/react-debugmachine`) to record/replay Fiber updates, DOM mutations, and network requests during scroll sessions — deterministic bug repro + shareable links, doubles as a depth signal for Fiber-level understanding
 
 **Exploration (Phase 4 — Showcase):**
 - Written case study / blog post of techniques + numbers
