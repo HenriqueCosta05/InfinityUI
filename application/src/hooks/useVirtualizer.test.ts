@@ -70,4 +70,80 @@ describe("useVirtualizer", () => {
     const indices = result.current.virtualItems.map((item) => item.index);
     expect(indices[0]).toBe(98);
   });
+
+  describe("variable-height items", () => {
+    it("computes offsets from a per-index size function", () => {
+      const scrollElementRef = makeScrollElementRef(500);
+      const { result } = renderHook(() =>
+        useVirtualizer({
+          count: 20,
+          itemSize: (index) => (index < 5 ? 100 : 50),
+          overscan: 0,
+          scrollElementRef,
+        }),
+      );
+
+      expect(result.current.totalSize).toBe(5 * 100 + 15 * 50);
+      expect(
+        result.current.virtualItems.map((item) => [item.index, item.start]),
+      ).toEqual([
+        [0, 0],
+        [1, 100],
+        [2, 200],
+        [3, 300],
+        [4, 400],
+      ]);
+    });
+
+    it("updates total size after a real measurement replaces the estimate", () => {
+      class ControllableResizeObserver {
+        static last: ControllableResizeObserver | null = null;
+        callback: ResizeObserverCallback;
+        constructor(callback: ResizeObserverCallback) {
+          this.callback = callback;
+          ControllableResizeObserver.last = this;
+        }
+        observe(): void {}
+        unobserve(): void {}
+        disconnect(): void {}
+      }
+      const originalResizeObserver = globalThis.ResizeObserver;
+      globalThis.ResizeObserver =
+        ControllableResizeObserver as unknown as typeof ResizeObserver;
+
+      try {
+        const scrollElementRef = makeScrollElementRef(500);
+        const { result, rerender } = renderHook(() =>
+          useVirtualizer({
+            count: 10,
+            itemSize: () => 50,
+            overscan: 1,
+            scrollElementRef,
+          }),
+        );
+        expect(result.current.totalSize).toBe(500);
+
+        const fakeEl = document.createElement("div");
+        Object.defineProperty(fakeEl, "getBoundingClientRect", {
+          value: () => ({ height: 120 }),
+        });
+        result.current.measureElement(0, fakeEl);
+
+        ControllableResizeObserver.last!.callback(
+          [
+            {
+              target: fakeEl,
+              borderBoxSize: undefined,
+            } as unknown as ResizeObserverEntry,
+          ],
+          ControllableResizeObserver.last as unknown as ResizeObserver,
+        );
+        rerender();
+
+        expect(result.current.totalSize).toBe(500 + 70);
+      } finally {
+        globalThis.ResizeObserver = originalResizeObserver;
+      }
+    });
+  });
 });

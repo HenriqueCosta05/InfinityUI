@@ -23,7 +23,7 @@ npm test -- <pattern> # single file/suite
 
 | Area | Location | Coverage notes |
 |---|---|---|
-| `useVirtualizer` core | `application/src/hooks/useVirtualizer.test.ts` | windowing math, overscan, window size invariant across count = 1k/10k/100k/1M — written; variable-height measurement cache — not yet written (Phase 2) |
+| `useVirtualizer` core | `application/src/hooks/useVirtualizer.test.ts`, `application/src/utils/fenwickTree.test.ts` | windowing math, overscan, window size invariant across count = 1k/10k/100k/1M, variable-height offsets + measurement-driven size updates, Fenwick tree prefix sums/updates/offset lookup at 1M scale — written |
 | Mock data generator | `application/src/data/generator.test.ts`, `application/src/data/chunkFetcher.test.ts` | determinism (same seed → same output), chunk clamping/`hasMore` boundaries — written |
 | Product feed | `application/src/App.test.tsx`, `application/src/views/ProductFeed/ProductFeed.test.tsx` | renders first products from the feed; DOM row count stays bounded at 1,000,000-item scale — written |
 | Cart | `application/test/features/cart/` | add/remove at scale doesn't re-render product feed — not yet written |

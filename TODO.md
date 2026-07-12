@@ -18,7 +18,7 @@ See `docs/PRD.md` for full context.
 
 ## Phase 2 — Breadth
 
-- [ ] Extend virtualizer: variable-height items + measurement cache (WeakMap-based)
+- [x] Extend virtualizer: variable-height items + measurement cache (WeakMap-based)
 - [ ] Grid layout mode (multi-column virtualization) for product feed
 - [ ] Decide scoped state lib (Zustand vs Jotai) — avoid single global-store re-render trap
 - [ ] Infinite cart: add/remove at scale, virtualized cart drawer/section
