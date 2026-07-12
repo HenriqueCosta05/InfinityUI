@@ -1,5 +1,5 @@
-import { buildTheme } from './buildTheme';
-import { TokensSchema } from './tokens.schema';
+import { buildTheme } from "./buildTheme";
+import { TokensSchema } from "./tokens.schema";
 
 export async function loadTheme(name: string) {
   const res = await fetch(`/themes/${name}.json`);

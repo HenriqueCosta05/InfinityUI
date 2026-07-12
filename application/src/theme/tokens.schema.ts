@@ -1,9 +1,9 @@
-import { z } from 'zod';
+import { z } from "zod";
 
 export const TokensSchema = z.object({
   shape: z.object({ borderRadius: z.number() }),
   palette: z.object({
-    mode: z.enum(['light', 'dark']),
+    mode: z.enum(["light", "dark"]),
     primary: z.object({ main: z.string() }),
     error: z.object({ main: z.string() }),
     success: z.object({ main: z.string() }),
