@@ -6,6 +6,7 @@ import CssBaseline from '@mui/material/CssBaseline';
 import App from './App';
 import { loadTheme } from '@/theme/loadTheme';
 import { store } from '@/store/store';
+import '@/internationalization/i18n';
 
 async function bootstrap() {
   const rootEl = document.getElementById('root');
