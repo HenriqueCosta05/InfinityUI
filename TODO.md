@@ -22,7 +22,7 @@ See `docs/PRD.md` for full context.
 - [x] Grid layout mode (multi-column virtualization) for product feed
 - [x] Decide scoped state lib (Zustand vs Jotai) — avoid single global-store re-render trap
 - [x] Infinite cart: add/remove at scale, virtualized cart drawer/section
-- [ ] Infinite search: debounced query, in-flight request cancellation, streaming results
+- [x] Infinite search: debounced query, in-flight request cancellation, streaming results
 - [ ] Infinite settings panel: grouped, virtualized, hundreds/thousands of rows
 - [ ] Category rail component (non-virtualized baseline first)
 

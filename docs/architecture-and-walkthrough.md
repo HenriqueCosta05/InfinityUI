@@ -60,9 +60,19 @@ what's still open).
 
 ### Search
 
-- Responsibility: debounced query against mock dataset, cancels in-flight
-  requests, streams results into a virtualized list via Suspense
-- Location: `application/src/features/search/`
+- Responsibility: debounced query against the mock dataset, cancels
+  stale in-flight scans, streams matches into a virtualized results list
+- Location: `application/src/features/search/` (`Search.tsx`), fetch logic in
+  `application/src/data/searchFetcher.ts`, debounce in
+  `application/src/hooks/useDebouncedValue.ts`
+- Key detail: there's no search index — `fetchSearchChunk` scans the
+  generated dataset in `SCAN_CHUNK_SIZE` windows (simulated latency per
+  window, same shape as `chunkFetcher`), filtering by name/category and
+  appending matches to the virtualized list as each window resolves. A
+  closure-scoped `cancelled` flag (set in the effect's cleanup) discards
+  results from a scan superseded by a newer query. Scanning is capped at
+  `MAX_SCANNED` items so a rare query can't recurse through the entire 1M+
+  dataset one 100ms chunk at a time
 - Depends on: virtualizer core, mock data layer
 
 ### Settings
@@ -146,7 +156,10 @@ what's still open).
 
 ### Searching across full dataset
 
-1. User types in search box
-2. Query debounced; any in-flight fetch for a stale query is cancelled
-3. Results stream in via Suspense as chunks resolve, rendered in a
-   virtualized list
+1. User types in the search bar (fixed at the top, always available)
+2. Query is debounced 300ms before any scan starts
+3. `fetchSearchChunk` scans the dataset in windows; matches stream into the
+   virtualized results overlay as each window resolves
+4. If the user types again before a scan finishes, the in-flight scan is
+   marked cancelled and its eventual results are discarded — only the latest
+   query's matches ever reach the list

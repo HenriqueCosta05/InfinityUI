@@ -28,7 +28,7 @@ npm test -- <pattern> # single file/suite
 | Mock data generator | `application/src/data/generator.test.ts`, `application/src/data/chunkFetcher.test.ts` | determinism (same seed → same output), chunk clamping/`hasMore` boundaries — written |
 | Product feed | `application/src/App.test.tsx`, `application/src/views/ProductFeed/ProductFeed.test.tsx` | renders first products from the feed; DOM row count stays bounded at 1,000,000-item scale — written |
 | Cart | `application/src/store/cartStore.test.ts`, `application/src/features/cart/CartDrawer.test.tsx` | add/increment/remove/clear store logic, large line-item count, bounded DOM row count at 100k lines, row controls update the store — written. Product-feed isolation is structural (product feed never calls `useCartStore`, so it cannot re-render from a cart update) rather than runtime-asserted |
-| Search | `application/test/features/search/` | debounce, request cancellation on stale query — not yet written |
+| Search | `application/src/hooks/useDebouncedValue.test.ts`, `application/src/data/searchFetcher.test.ts`, `application/src/features/search/Search.test.tsx` | debounce timing/reset, scan filtering/determinism/pagination boundaries, streamed results render as chunks resolve, stale in-flight scan is cancelled and discarded when the query changes — written |
 | Scroll/perf smoke | Playwright, `application/e2e/scroll.spec.ts` | deep scroll keeps viewport DOM node count bounded (<150) and unmounts scrolled-past items — written; sustained-scroll fps p95 measurement — not yet written (Phase 3, needs Perf HUD) |
 
 ## Known gaps

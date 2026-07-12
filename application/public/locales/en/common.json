@@ -13,5 +13,9 @@
     "remove": "Remove from cart",
     "increase": "Increase quantity",
     "decrease": "Decrease quantity"
+  },
+  "search": {
+    "placeholder": "Search products...",
+    "noResults": "No results found"
   }
 }
