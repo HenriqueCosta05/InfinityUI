@@ -5,5 +5,13 @@
   "product": {
     "rating": "{{rating}}★",
     "price": "${{price}}"
+  },
+  "cart": {
+    "title": "Cart ({{count}})",
+    "open": "Open cart, {{count}} items",
+    "add": "Add to cart",
+    "remove": "Remove from cart",
+    "increase": "Increase quantity",
+    "decrease": "Decrease quantity"
   }
 }

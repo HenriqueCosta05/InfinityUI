@@ -50,8 +50,13 @@ what's still open).
 
 - Responsibility: scoped-state cart (add/remove) rendered as virtualized list
   at scale (100k+ lines), isolated from product-feed re-renders
-- Location: `application/src/features/cart/`
-- Depends on: virtualizer core, scoped state store (Zustand/Jotai — TBD Phase 2)
+- Location: `application/src/features/cart/` (`CartButton.tsx`, `CartDrawer.tsx`),
+  store in `application/src/store/cartStore.ts`
+- Key detail: the cart store holds only `productId → quantity`, not full
+  product records — line-item display data is regenerated on demand via the
+  deterministic seeded generator (`generateProduct(seed, productId)`), so the
+  cart itself stays a single lightweight `Map` even at 100k+ lines
+- Depends on: virtualizer core (`useVirtualizer`), Zustand (`useCartStore`)
 
 ### Search
 

@@ -27,7 +27,7 @@ npm test -- <pattern> # single file/suite
 | `useGridVirtualizer` | `application/src/hooks/useGridVirtualizer.test.ts` | column count from viewport width, row grouping of item indices, total size, bounded row count at 1M scale — written |
 | Mock data generator | `application/src/data/generator.test.ts`, `application/src/data/chunkFetcher.test.ts` | determinism (same seed → same output), chunk clamping/`hasMore` boundaries — written |
 | Product feed | `application/src/App.test.tsx`, `application/src/views/ProductFeed/ProductFeed.test.tsx` | renders first products from the feed; DOM row count stays bounded at 1,000,000-item scale — written |
-| Cart | `application/test/features/cart/` | add/remove at scale doesn't re-render product feed — not yet written |
+| Cart | `application/src/store/cartStore.test.ts`, `application/src/features/cart/CartDrawer.test.tsx` | add/increment/remove/clear store logic, large line-item count, bounded DOM row count at 100k lines, row controls update the store — written. Product-feed isolation is structural (product feed never calls `useCartStore`, so it cannot re-render from a cart update) rather than runtime-asserted |
 | Search | `application/test/features/search/` | debounce, request cancellation on stale query — not yet written |
 | Scroll/perf smoke | Playwright, `application/e2e/scroll.spec.ts` | deep scroll keeps viewport DOM node count bounded (<150) and unmounts scrolled-past items — written; sustained-scroll fps p95 measurement — not yet written (Phase 3, needs Perf HUD) |
 
