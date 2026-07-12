@@ -30,8 +30,9 @@ Status: architecture below reflects the planned Phase 1-3 build (see
 - Responsibility: generate deterministic (seeded) datasets up to 1M+ records,
   serve them via simulated chunked async fetch (not one giant in-memory array)
 - Location: `application/src/data/`
-- Key files: `generator.ts` — seeded record generation; `chunkFetcher.ts` —
-  paginated async fetch simulation with artificial latency
+- Key files: `generator.ts` — seeded record generation (mulberry32 PRNG,
+  deterministic per seed+index); `chunkFetcher.ts` — paginated async fetch
+  simulation with artificial latency, reports `hasMore`
 - Depends on: nothing
 
 ### Product feed
