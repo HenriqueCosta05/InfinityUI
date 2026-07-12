@@ -24,7 +24,7 @@ See `docs/PRD.md` for full context.
 - [x] Infinite cart: add/remove at scale, virtualized cart drawer/section
 - [x] Infinite search: debounced query, in-flight request cancellation, streaming results
 - [x] Infinite settings panel: grouped, virtualized, hundreds/thousands of rows
-- [ ] Category rail component (non-virtualized baseline first)
+- [x] Category rail component (non-virtualized baseline first)
 
 ## Phase 3 — Depth & Polish
 

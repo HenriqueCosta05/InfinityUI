@@ -22,5 +22,8 @@
     "title": "Settings",
     "open": "Open settings",
     "toggle": "Toggle {{label}}"
+  },
+  "category": {
+    "all": "All"
   }
 }

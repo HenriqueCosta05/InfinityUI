@@ -96,6 +96,20 @@ what's still open).
   lightweight-Map approach
 - Depends on: virtualizer core (variable-height mode), Zustand
 
+### Category rail
+
+- Responsibility: horizontal list of product categories for filtering the
+  feed
+- Location: `application/src/components/CategoryRail/`
+- Key detail: intentionally **not virtualized** — this is the non-virtualized
+  baseline named in [TODO.md](../TODO.md); the category count is small
+  (reuses `CATEGORIES` from `generator.ts`) so a plain scrollable row is
+  correct today. Selection state is lifted to `App.tsx`; wiring the
+  selection into the product feed as an actual filter, and nesting the rail
+  inside the feed's virtualization, is deliberately deferred to Phase 3
+  ("Nested virtualization: category rail inside infinite product feed")
+- Depends on: mock data layer (category list only)
+
 ## Data flow
 
 1. User scrolls a surface (product feed, cart, search results, settings).

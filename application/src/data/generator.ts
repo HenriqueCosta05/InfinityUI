@@ -1,7 +1,7 @@
 import type { Product } from "@/@types/product";
 import { mulberry32 } from "@/utils/prng";
 
-const CATEGORIES = [
+export const CATEGORIES = [
   "Electronics",
   "Home",
   "Outdoors",
