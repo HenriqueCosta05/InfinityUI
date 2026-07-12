@@ -1,0 +1,126 @@
+# Architecture & Walkthrough
+
+## Overview
+
+Infinite UI is a single-route React app where every content surface
+(products, categories, cart, settings, search) is rendered through one
+custom virtualization engine. Nothing outside the current viewport (plus
+overscan) ever mounts to the DOM, so DOM node count and render cost stay flat
+regardless of dataset size (target: millions of rows). Core design idea:
+treat "page" as a UI illusion — swap sections via state, never route-driven
+full reloads, and let each section manage its own windowed slice of a
+generated/mock dataset.
+
+Status: architecture below reflects the planned Phase 1-3 build (see
+[TODO.md](../TODO.md)); no code exists yet.
+
+## Components
+
+### Virtualizer core (`useVirtualizer`)
+
+- Responsibility: compute which items are in/near viewport, track scroll
+  offset, expose total-content height/width for scrollbar accuracy
+- Location: `application/src/virtualization/`
+- Key files: `useVirtualizer.ts` — windowing math and overscan;
+  `measurementCache.ts` — WeakMap-based cache for variable-height items
+- Depends on: nothing (framework-agnostic core), consumed by all surfaces below
+
+### Mock data layer
+
+- Responsibility: generate deterministic (seeded) datasets up to 1M+ records,
+  serve them via simulated chunked async fetch (not one giant in-memory array)
+- Location: `application/src/data/`
+- Key files: `generator.ts` — seeded record generation; `chunkFetcher.ts` —
+  paginated async fetch simulation with artificial latency
+- Depends on: nothing
+
+### Product feed
+
+- Responsibility: infinite virtualized grid of products, multi-column,
+  fixed-size cards in Phase 1, variable-size in Phase 2
+- Location: `application/src/features/products/`
+- Depends on: virtualizer core, mock data layer
+
+### Cart
+
+- Responsibility: scoped-state cart (add/remove) rendered as virtualized list
+  at scale (100k+ lines), isolated from product-feed re-renders
+- Location: `application/src/features/cart/`
+- Depends on: virtualizer core, scoped state store (Zustand/Jotai — TBD Phase 2)
+
+### Search
+
+- Responsibility: debounced query against mock dataset, cancels in-flight
+  requests, streams results into a virtualized list via Suspense
+- Location: `application/src/features/search/`
+- Depends on: virtualizer core, mock data layer
+
+### Settings
+
+- Responsibility: grouped, virtualized list of hundreds/thousands of config
+  rows
+- Location: `application/src/features/settings/`
+- Depends on: virtualizer core
+
+## Data flow
+
+1. User scrolls a surface (product feed, cart, search results, settings).
+2. `useVirtualizer` recomputes visible index range from scroll offset.
+3. Surface component requests the corresponding chunk from the mock data
+   layer (cache hit if already fetched this session).
+4. If chunk not cached, Suspense boundary shows skeleton fallback while
+   `chunkFetcher` resolves (simulated latency).
+5. Only rows in the visible + overscan range mount; everything else is
+   represented by spacer height/width only.
+
+## Design decisions
+
+### Custom virtualization engine instead of react-window/react-virtual
+
+- **Choice**: build `useVirtualizer` from scratch
+- **Alternatives considered**: react-window, @tanstack/react-virtual, TanStack Virtual
+- **Why**: project's stated goal is demonstrating windowing/measurement
+  mastery directly; wrapping an existing library would hide the mechanism the
+  project exists to showcase (see [PRD §5](PRD.md#5-architecture-bets-the-why-this-shows-depth))
+
+### React Compiler over manual memoization
+
+- **Choice**: enable React Compiler repo-wide, zero manual
+  `useMemo`/`useCallback` in feature code
+- **Alternatives considered**: traditional manual memoization throughout
+- **Why**: demonstrates current React tooling fluency; manual memo reserved
+  only for cases compiler can't reach (e.g. WeakMap measurement cache)
+
+### Scoped state instead of single global store
+
+- **Choice**: per-feature state (cart, search, settings each own their store)
+- **Alternatives considered**: single Redux-style global store
+- **Why**: a global store means cart add/remove would re-render the entire
+  tree including the unrelated product feed — the exact perf trap this
+  project is built to avoid
+
+## User journeys
+
+### Browsing products at scale
+
+1. User lands on product feed, sees first viewport of cards render instantly
+   (skeleton then real data via Suspense)
+2. User scrolls continuously — no "load more" button, no pagination controls
+3. Feed keeps serving chunks indefinitely up to generated dataset size (1M+)
+4. FPS stays ≥50 p95 throughout (see [PRD §7](PRD.md#7-success-metrics))
+
+### Adding many items to cart
+
+1. User adds items from product feed repeatedly (scripted/benchmark scenario
+   simulates 100k+ additions)
+2. Cart section (separate virtualized list) updates without forcing product
+   feed to re-render
+3. Cart list itself stays virtualized — opening cart with 100k lines mounts
+   only visible rows
+
+### Searching across full dataset
+
+1. User types in search box
+2. Query debounced; any in-flight fetch for a stale query is cancelled
+3. Results stream in via Suspense as chunks resolve, rendered in a
+   virtualized list
