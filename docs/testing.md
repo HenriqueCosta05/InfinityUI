@@ -22,7 +22,7 @@ npm test -- <pattern> # single file/suite
 
 | Area | Location | Coverage notes |
 |---|---|---|
-| `useVirtualizer` core | `application/test/virtualization/` | windowing math, overscan, variable-height measurement cache — not yet written |
+| `useVirtualizer` core | `application/src/hooks/useVirtualizer.test.ts` | windowing math, overscan, bounded window at scale — written; variable-height measurement cache — not yet written (Phase 2) |
 | Mock data generator | `application/test/data/` | determinism (same seed → same output), chunk boundaries — not yet written |
 | Product feed | `application/test/features/products/` | render count stays bounded as dataset scales — not yet written |
 | Cart | `application/test/features/cart/` | add/remove at scale doesn't re-render product feed — not yet written |

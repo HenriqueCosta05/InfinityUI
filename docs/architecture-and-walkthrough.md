@@ -20,9 +20,9 @@ Status: architecture below reflects the planned Phase 1-3 build (see
 
 - Responsibility: compute which items are in/near viewport, track scroll
   offset, expose total-content height/width for scrollbar accuracy
-- Location: `application/src/virtualization/`
+- Location: `application/src/hooks/` (flat hooks folder, per project layout convention)
 - Key files: `useVirtualizer.ts` — windowing math and overscan;
-  `measurementCache.ts` — WeakMap-based cache for variable-height items
+  `measurementCache.ts` — WeakMap-based cache for variable-height items (Phase 2)
 - Depends on: nothing (framework-agnostic core), consumed by all surfaces below
 
 ### Mock data layer

@@ -4,13 +4,15 @@ See `docs/PRD.md` for full context.
 
 ## Phase 1 — Foundation
 
-- [ ] Scaffold app (Vite + React 19 + TypeScript strict)
-- [ ] Wire React Compiler (babel-plugin-react-compiler) + eslint-plugin-react-compiler
-- [ ] Set up Vitest + React Testing Library
+- [x] Scaffold app (RsBuild + React 19 + TypeScript strict) — hybrid stack decision: RsBuild not Vite
+- [x] Wire React Compiler (RsBuild native SWC transform) + eslint-plugin-react-compiler
+- [x] Set up Vitest + React Testing Library (renderWithProviders helper)
+- [x] Wire MUI theme (JSON tokens) + Redux Toolkit store + react-i18next (chrome/layout only, per hybrid decision)
+- [x] Husky + lint-staged pre-commit gate, Prettier
 - [ ] Set up Playwright for scroll/perf smoke tests
 - [ ] Build mock data generator (seeded, deterministic, up to 1M+ products)
 - [ ] Build chunked async fetch simulation (paginated, not one giant array)
-- [ ] Build core `useVirtualizer` hook (fixed-height, vertical list, overscan)
+- [x] Build core `useVirtualizer` hook (fixed-height, vertical list, overscan)
 - [ ] Build infinite product grid using core virtualizer (first proof surface)
 - [ ] Verify: DOM node count stays bounded as dataset scales 1k → 1M
 

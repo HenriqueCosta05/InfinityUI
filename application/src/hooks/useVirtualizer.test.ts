@@ -1,0 +1,62 @@
+import { renderHook } from "@testing-library/react";
+import { useVirtualizer } from "./useVirtualizer";
+
+function makeScrollElementRef(clientHeight: number, scrollTop = 0) {
+  const el = document.createElement("div");
+  Object.defineProperty(el, "clientHeight", {
+    value: clientHeight,
+    configurable: true,
+  });
+  Object.defineProperty(el, "scrollTop", {
+    value: scrollTop,
+    configurable: true,
+  });
+  return { current: el };
+}
+
+describe("useVirtualizer", () => {
+  it("returns no virtual items for an empty list", () => {
+    const scrollElementRef = makeScrollElementRef(500);
+    const { result } = renderHook(() =>
+      useVirtualizer({ count: 0, itemSize: 50, scrollElementRef }),
+    );
+    expect(result.current.virtualItems).toEqual([]);
+    expect(result.current.totalSize).toBe(0);
+  });
+
+  it("computes total size from count and itemSize", () => {
+    const scrollElementRef = makeScrollElementRef(500);
+    const { result } = renderHook(() =>
+      useVirtualizer({ count: 1_000_000, itemSize: 50, scrollElementRef }),
+    );
+    expect(result.current.totalSize).toBe(50_000_000);
+  });
+
+  it("only mounts a bounded window of items regardless of dataset size", () => {
+    const scrollElementRef = makeScrollElementRef(500);
+    const { result } = renderHook(() =>
+      useVirtualizer({
+        count: 1_000_000,
+        itemSize: 50,
+        overscan: 2,
+        scrollElementRef,
+      }),
+    );
+    expect(result.current.virtualItems.length).toBeLessThan(20);
+    expect(result.current.virtualItems[0]?.index).toBe(0);
+  });
+
+  it("windows around the current scroll offset", () => {
+    const scrollElementRef = makeScrollElementRef(500, 5000);
+    const { result } = renderHook(() =>
+      useVirtualizer({
+        count: 1_000_000,
+        itemSize: 50,
+        overscan: 2,
+        scrollElementRef,
+      }),
+    );
+    const indices = result.current.virtualItems.map((item) => item.index);
+    expect(indices[0]).toBe(98);
+  });
+});
