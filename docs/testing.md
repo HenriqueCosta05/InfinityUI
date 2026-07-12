@@ -1,7 +1,7 @@
 # Testing
 
-Status: no tests exist yet — this documents the planned setup per
-[TODO.md](../TODO.md) Phase 1. Update commands/inventory as they land.
+Status: Phase 1 unit/integration tests are landing incrementally; Playwright
+e2e is not wired up yet. See [TODO.md](../TODO.md) for what's still open.
 
 ## Frameworks
 
@@ -24,7 +24,7 @@ npm test -- <pattern> # single file/suite
 |---|---|---|
 | `useVirtualizer` core | `application/src/hooks/useVirtualizer.test.ts` | windowing math, overscan, bounded window at scale — written; variable-height measurement cache — not yet written (Phase 2) |
 | Mock data generator | `application/src/data/generator.test.ts`, `application/src/data/chunkFetcher.test.ts` | determinism (same seed → same output), chunk clamping/`hasMore` boundaries — written |
-| Product feed | `application/test/features/products/` | render count stays bounded as dataset scales — not yet written |
+| Product feed | `application/src/App.test.tsx` | renders first products from the feed — written; render count stays bounded as dataset scales — not yet written |
 | Cart | `application/test/features/cart/` | add/remove at scale doesn't re-render product feed — not yet written |
 | Search | `application/test/features/search/` | debounce, request cancellation on stale query — not yet written |
 | Scroll/perf smoke | Playwright, `application/e2e/` | sustained scroll through 1M-item feed stays ≥50fps p95 — not yet written |

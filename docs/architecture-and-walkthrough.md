@@ -11,8 +11,9 @@ treat "page" as a UI illusion — swap sections via state, never route-driven
 full reloads, and let each section manage its own windowed slice of a
 generated/mock dataset.
 
-Status: architecture below reflects the planned Phase 1-3 build (see
-[TODO.md](../TODO.md)); no code exists yet.
+Status: Phase 1 foundation in progress — virtualizer core, mock data layer,
+and the product feed proof surface are built (see [TODO.md](../TODO.md) for
+what's still open).
 
 ## Components
 
@@ -37,9 +38,11 @@ Status: architecture below reflects the planned Phase 1-3 build (see
 
 ### Product feed
 
-- Responsibility: infinite virtualized grid of products, multi-column,
-  fixed-size cards in Phase 1, variable-size in Phase 2
-- Location: `application/src/features/products/`
+- Responsibility: infinite virtualized list of products, fixed-size cards in
+  Phase 1 (single column), grid/multi-column in Phase 2
+- Location: `application/src/views/ProductFeed/` (view) and
+  `application/src/components/ProductCard/` (row component), per flat
+  type-based layout convention
 - Depends on: virtualizer core, mock data layer
 
 ### Cart

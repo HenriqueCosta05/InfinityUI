@@ -13,7 +13,7 @@ See `docs/PRD.md` for full context.
 - [x] Build mock data generator (seeded, deterministic, up to 1M+ products)
 - [x] Build chunked async fetch simulation (paginated, not one giant array)
 - [x] Build core `useVirtualizer` hook (fixed-height, vertical list, overscan)
-- [ ] Build infinite product grid using core virtualizer (first proof surface)
+- [x] Build infinite product grid using core virtualizer (first proof surface)
 - [ ] Verify: DOM node count stays bounded as dataset scales 1k → 1M
 
 ## Phase 2 — Breadth

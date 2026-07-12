@@ -1,5 +1,9 @@
 {
   "app": {
     "title": "Infinite UI"
+  },
+  "product": {
+    "rating": "{{rating}}★",
+    "price": "${{price}}"
   }
 }

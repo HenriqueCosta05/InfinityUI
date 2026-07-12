@@ -2,7 +2,7 @@ import { screen } from "@testing-library/react";
 import { renderWithProviders } from "@/test/renderWithProviders";
 import App from "./App";
 
-it("renders the app title", () => {
+it("renders the first products of the infinite feed", async () => {
   renderWithProviders(<App />);
-  expect(screen.getByRole("heading", { name: /infinite ui/i })).toBeVisible();
+  expect(await screen.findByText(/#0/)).toBeVisible();
 });
