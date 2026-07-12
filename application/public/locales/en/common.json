@@ -17,5 +17,10 @@
   "search": {
     "placeholder": "Search products...",
     "noResults": "No results found"
+  },
+  "settings": {
+    "title": "Settings",
+    "open": "Open settings",
+    "toggle": "Toggle {{label}}"
   }
 }

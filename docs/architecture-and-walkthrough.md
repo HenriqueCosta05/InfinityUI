@@ -32,9 +32,13 @@ what's still open).
 - Responsibility: generate deterministic (seeded) datasets up to 1M+ records,
   serve them via simulated chunked async fetch (not one giant in-memory array)
 - Location: `application/src/data/`
-- Key files: `generator.ts` — seeded record generation (mulberry32 PRNG,
-  deterministic per seed+index); `chunkFetcher.ts` — paginated async fetch
-  simulation with artificial latency, reports `hasMore`
+- Key files: `generator.ts` — seeded product generation; `chunkFetcher.ts` —
+  paginated async fetch simulation with artificial latency, reports
+  `hasMore`; `searchFetcher.ts` — scans the generated dataset in windows,
+  filtering by name/category (see Search below); `settingsGenerator.ts` —
+  flattened grouped settings rows (see Settings below). The shared
+  mulberry32 PRNG lives in `application/src/utils/prng.ts`, deterministic
+  per seed+index
 - Depends on: nothing
 
 ### Product feed
@@ -78,9 +82,19 @@ what's still open).
 ### Settings
 
 - Responsibility: grouped, virtualized list of hundreds/thousands of config
-  rows
-- Location: `application/src/features/settings/`
-- Depends on: virtualizer core
+  rows, opened as a drawer via a fixed settings button
+- Location: `application/src/features/settings/` (`SettingsButton.tsx`,
+  `SettingsPanel.tsx`), row data in
+  `application/src/data/settingsGenerator.ts`, toggle state in
+  `application/src/store/settingsStore.ts` (Zustand)
+- Key detail: `generateSettingsRows` flattens 30 groups × 60 items into a
+  single row array (header rows interleaved with item rows) once at module
+  load — the same flat array is windowed by `useVirtualizer`'s
+  variable-height mode, sizing header rows and item rows differently. The
+  settings store holds only `settingId → boolean` overrides (default values
+  live in the generated row data, not the store), mirroring the cart's
+  lightweight-Map approach
+- Depends on: virtualizer core (variable-height mode), Zustand
 
 ## Data flow
 
