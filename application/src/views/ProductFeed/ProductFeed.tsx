@@ -57,7 +57,10 @@ export const ProductFeed = () => {
   }, [virtualItems, productsByIndex]);
 
   return (
-    <ProductFeedViewport ref={scrollElementRef}>
+    <ProductFeedViewport
+      ref={scrollElementRef}
+      data-testid="product-feed-viewport"
+    >
       <ProductFeedTrack totalSize={totalSize}>
         {virtualItems.map((item) => {
           const product = productsByIndex.get(item.index);

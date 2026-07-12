@@ -46,6 +46,17 @@ describe("useVirtualizer", () => {
     expect(result.current.virtualItems[0]?.index).toBe(0);
   });
 
+  it("keeps the visible window size constant as dataset scale grows from 1k to 1M", () => {
+    const windowSizes = [1_000, 10_000, 100_000, 1_000_000].map((count) => {
+      const scrollElementRef = makeScrollElementRef(500);
+      const { result } = renderHook(() =>
+        useVirtualizer({ count, itemSize: 50, overscan: 2, scrollElementRef }),
+      );
+      return result.current.virtualItems.length;
+    });
+    expect(new Set(windowSizes).size).toBe(1);
+  });
+
   it("windows around the current scroll offset", () => {
     const scrollElementRef = makeScrollElementRef(500, 5000);
     const { result } = renderHook(() =>
