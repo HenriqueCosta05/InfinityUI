@@ -1,11 +1,11 @@
-import './App.css';
+import Box from '@mui/material/Box';
+import Typography from '@mui/material/Typography';
 
 const App = () => {
   return (
-    <div className="content">
-      <h1>Rsbuild with React</h1>
-      <p>Start building amazing things with Rsbuild.</p>
-    </div>
+    <Box sx={{ p: 4 }}>
+      <Typography variant="h1">Infinite UI</Typography>
+    </Box>
   );
 };
 
