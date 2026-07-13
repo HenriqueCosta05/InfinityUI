@@ -17,3 +17,10 @@ Format based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
   reading a shared, chunk-deduped promise cache
   (`data/productChunkCache.ts`), so cells stream in a chunk at a time
   instead of one fetch per virtualized row.
+
+### Added
+
+- `ErrorBoundary` component wrapping each top-level surface in `App.tsx`
+  (search, product feed, settings, cart), so a render error in one section
+  no longer crashes the whole app. Fallback names the failed section and
+  offers a retry that clears the error and remounts the section.

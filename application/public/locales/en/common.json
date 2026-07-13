@@ -25,5 +25,9 @@
   },
   "category": {
     "all": "All"
+  },
+  "error": {
+    "sectionFailed": "The {{section}} failed to load.",
+    "retry": "Try again"
   }
 }

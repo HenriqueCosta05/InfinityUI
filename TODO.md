@@ -30,7 +30,7 @@ See `docs/PRD.md` for full context.
 
 - [x] Nested virtualization: category rail inside infinite product feed
 - [x] Suspense boundaries per data chunk + streaming skeleton fallbacks
-- [ ] Error boundaries per section
+- [x] Error boundaries per section
 - [ ] Perf HUD (dev-only toggle): FPS, render count, commit timing
 - [ ] Web Vitals capture integration
 - [ ] Bidirectional infinite scroll (scroll-up loads earlier items, anchor scroll position)

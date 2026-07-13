@@ -133,6 +133,19 @@ what's still open).
 - Depends on: mock data layer (category list only), `ProductFeed`'s grid
   virtualizer
 
+### Error boundaries
+
+- Responsibility: contain a render error to the surface it happened in,
+  instead of taking down the whole app
+- Location: `application/src/components/ErrorBoundary/`
+- Key detail: `App.tsx` wraps each top-level surface (search, product feed,
+  settings, cart) in its own `<ErrorBoundary section="...">`. It's a class
+  component (still the only way to implement `getDerivedStateFromError` /
+  `componentDidCatch` in React 19) with a built-in fallback — an MUI `Alert`
+  naming the failed section plus a retry button that just clears the error
+  state, letting the boundary's children mount fresh
+- Depends on: nothing (no data-layer coupling)
+
 ## Data flow
 
 1. User scrolls a surface (product feed, cart, search results, settings).

@@ -1,4 +1,5 @@
 import { useState } from "react";
+import { ErrorBoundary } from "@/components/ErrorBoundary/ErrorBoundary";
 import { CartButton } from "@/features/cart/CartButton";
 import { CartDrawer } from "@/features/cart/CartDrawer";
 import { Search } from "@/features/search/Search";
@@ -12,15 +13,23 @@ const App = () => {
 
   return (
     <>
-      <Search />
-      <ProductFeed />
+      <ErrorBoundary section="search">
+        <Search />
+      </ErrorBoundary>
+      <ErrorBoundary section="product feed">
+        <ProductFeed />
+      </ErrorBoundary>
       <SettingsButton onClick={() => setSettingsOpen(true)} />
-      <SettingsPanel
-        open={settingsOpen}
-        onClose={() => setSettingsOpen(false)}
-      />
+      <ErrorBoundary section="settings">
+        <SettingsPanel
+          open={settingsOpen}
+          onClose={() => setSettingsOpen(false)}
+        />
+      </ErrorBoundary>
       <CartButton onClick={() => setCartOpen(true)} />
-      <CartDrawer open={cartOpen} onClose={() => setCartOpen(false)} />
+      <ErrorBoundary section="cart">
+        <CartDrawer open={cartOpen} onClose={() => setCartOpen(false)} />
+      </ErrorBoundary>
     </>
   );
 };
