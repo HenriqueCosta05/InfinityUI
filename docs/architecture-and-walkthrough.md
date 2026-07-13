@@ -45,9 +45,23 @@ what's still open).
 
 - Responsibility: infinite virtualized grid of products; column count derives
   from viewport width (`useGridVirtualizer`), rows are the virtualized unit
-- Location: `application/src/views/ProductFeed/` (view) and
-  `application/src/components/ProductCard/` (row component), per flat
-  type-based layout convention
+- Location: `application/src/views/ProductFeed/` (view),
+  `application/src/components/ProductCard/` (row component), and
+  `application/src/components/ProductCell/` (per-cell Suspense/data
+  boundary), per flat type-based layout convention
+- Key detail: each grid cell is its own `<Suspense>` boundary around
+  `ProductCell`, which reads a shared chunk promise via React's `use()`
+  (`application/src/data/productChunkCache.ts`) instead of a `useEffect` +
+  `productsByIndex` state map. Indices are grouped into fixed-size chunks
+  (`CHUNK_SIZE`); every cell in the same chunk shares one in-flight fetch
+  promise, so they suspend and resolve together — a chunk of skeletons
+  flips to content in one paint as data streams in, without one fetch per
+  row
+- Test note: because cells suspend synchronously on first paint, tests must
+  render inside `await act(async () => { renderWithProviders(...) })` —
+  plain synchronous `render()` leaves the post-suspense retry stuck
+  un-flushed under this React 19 + jsdom + Testing Library combination (see
+  `ProductFeed.test.tsx`, `ProductCell.test.tsx`, `App.test.tsx`)
 - Depends on: virtualizer core, mock data layer
 
 ### Cart

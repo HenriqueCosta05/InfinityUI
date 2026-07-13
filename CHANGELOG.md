@@ -12,3 +12,8 @@ Format based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
   track as a sticky first row, instead of rendering it as a sibling above
   the feed. Grid row offsets now account for the rail's height, and
   category-selection state moved from `App` into `ProductFeed`.
+- Replaced the product feed's manual `useEffect` + `productsByIndex` state
+  fetch with per-cell `<Suspense>` boundaries backed by React's `use()`
+  reading a shared, chunk-deduped promise cache
+  (`data/productChunkCache.ts`), so cells stream in a chunk at a time
+  instead of one fetch per virtualized row.
