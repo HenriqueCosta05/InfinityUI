@@ -146,6 +146,23 @@ what's still open).
   state, letting the boundary's children mount fresh
 - Depends on: nothing (no data-layer coupling)
 
+### Perf HUD
+
+- Responsibility: dev-only overlay showing live FPS, commit count, and last
+  commit duration, to make the virtualizer's cost visible while scrolling
+- Location: `application/src/features/perfHud/` (`PerfHud.tsx`), store in
+  `application/src/store/perfHudStore.ts` (Zustand)
+- Key detail: mounted only when `import.meta.env.DEV` is true
+  (`application/src/index.tsx`), which also wraps `<App />` in a React
+  `<Profiler id="app">` — `onRender`'s `actualDuration` feeds
+  `recordCommit`. FPS is measured independently via a `requestAnimationFrame`
+  loop inside `PerfHud` that samples frame count once per second. A small
+  floating toggle button shows/hides the stats panel; state lives in the
+  store so the panel's open/closed state and readings persist across
+  re-renders
+- Depends on: Zustand (`usePerfHudStore`), nothing from the data/virtualizer
+  layers directly (reads whatever the `Profiler` and rAF loop measure)
+
 ## Data flow
 
 1. User scrolls a surface (product feed, cart, search results, settings).

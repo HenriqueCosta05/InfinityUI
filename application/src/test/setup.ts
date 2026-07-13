@@ -9,3 +9,9 @@ if (typeof globalThis.ResizeObserver === "undefined") {
   globalThis.ResizeObserver =
     ResizeObserverMock as unknown as typeof ResizeObserver;
 }
+
+if (typeof globalThis.requestAnimationFrame === "undefined") {
+  globalThis.requestAnimationFrame = (callback: FrameRequestCallback) =>
+    setTimeout(() => callback(performance.now()), 16) as unknown as number;
+  globalThis.cancelAnimationFrame = (handle: number) => clearTimeout(handle);
+}

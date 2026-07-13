@@ -24,3 +24,7 @@ Format based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
   (search, product feed, settings, cart), so a render error in one section
   no longer crashes the whole app. Fallback names the failed section and
   offers a retry that clears the error and remounts the section.
+- Dev-only Perf HUD (`features/perfHud/`): a toggleable overlay showing live
+  FPS, commit count, and last commit duration. Wraps `<App />` in a React
+  `Profiler` (dev builds only) and samples frame rate via
+  `requestAnimationFrame`; readings are held in a small Zustand store.

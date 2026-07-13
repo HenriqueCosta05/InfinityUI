@@ -31,7 +31,7 @@ See `docs/PRD.md` for full context.
 - [x] Nested virtualization: category rail inside infinite product feed
 - [x] Suspense boundaries per data chunk + streaming skeleton fallbacks
 - [x] Error boundaries per section
-- [ ] Perf HUD (dev-only toggle): FPS, render count, commit timing
+- [x] Perf HUD (dev-only toggle): FPS, render count, commit timing
 - [ ] Web Vitals capture integration
 - [ ] Bidirectional infinite scroll (scroll-up loads earlier items, anchor scroll position)
 - [ ] Benchmark suite: naive (non-virtualized) vs infinite engine at N = 1k/10k/100k/1M
