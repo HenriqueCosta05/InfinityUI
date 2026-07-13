@@ -101,14 +101,23 @@ what's still open).
 - Responsibility: horizontal list of product categories for filtering the
   feed
 - Location: `application/src/components/CategoryRail/`
-- Key detail: intentionally **not virtualized** — this is the non-virtualized
-  baseline named in [TODO.md](../TODO.md); the category count is small
-  (reuses `CATEGORIES` from `generator.ts`) so a plain scrollable row is
-  correct today. Selection state is lifted to `App.tsx`; wiring the
-  selection into the product feed as an actual filter, and nesting the rail
-  inside the feed's virtualization, is deliberately deferred to Phase 3
-  ("Nested virtualization: category rail inside infinite product feed")
-- Depends on: mock data layer (category list only)
+- Key detail: the rail component itself is intentionally **not
+  virtualized** — the category count is small (reuses `CATEGORIES` from
+  `generator.ts`), so windowing 8 chips would add complexity for no payoff.
+  What *is* virtualized is its position: `ProductFeed` now renders
+  `CategoryRail` as a sticky first row inside its own virtualized scroll
+  track (`application/src/views/ProductFeed/ProductFeed.tsx`), rather than
+  as a sibling outside the virtualizer. `ProductFeedTrack`'s height and every
+  `ProductFeedGridRow`'s offset are computed as `totalSize + RAIL_HEIGHT`,
+  so the grid's row virtualization coexists with a mixed-size leading row —
+  this is the "nested virtualization" named in
+  [TODO.md](../TODO.md) ("Nested virtualization: category rail inside
+  infinite product feed"). Selection state now lives in `ProductFeed`
+  itself (no longer lifted to `App.tsx`); wiring the selection into an
+  actual data filter is still open — `fetchProductChunk`/`generator.ts` have
+  no category-filter parameter yet
+- Depends on: mock data layer (category list only), `ProductFeed`'s grid
+  virtualizer
 
 ## Data flow
 

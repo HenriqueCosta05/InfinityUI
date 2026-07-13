@@ -1,22 +1,26 @@
 import { useEffect, useRef, useState } from "react";
 import Skeleton from "@mui/material/Skeleton";
 import type { Product } from "@/@types/product";
+import { CategoryRail } from "@/components/CategoryRail/CategoryRail";
 import { ProductCard } from "@/components/ProductCard/ProductCard";
 import { fetchProductChunk } from "@/data/chunkFetcher";
 import { useGridVirtualizer } from "@/hooks/useGridVirtualizer";
 import {
   ProductFeedGridRow,
+  ProductFeedRailRow,
   ProductFeedTrack,
   ProductFeedViewport,
 } from "@/views/ProductFeed/ProductFeed.style";
 
 const TOTAL_PRODUCTS = 1_000_000;
 const ROW_HEIGHT = 96;
+const RAIL_HEIGHT = 64;
 const MIN_COLUMN_WIDTH = 280;
 const SEED = 1;
 
 export const ProductFeed = () => {
   const scrollElementRef = useRef<HTMLDivElement | null>(null);
+  const [selectedCategory, setSelectedCategory] = useState<string | null>(null);
   const [productsByIndex, setProductsByIndex] = useState<Map<number, Product>>(
     new Map(),
   );
@@ -62,11 +66,17 @@ export const ProductFeed = () => {
       ref={scrollElementRef}
       data-testid="product-feed-viewport"
     >
-      <ProductFeedTrack totalSize={totalSize}>
+      <ProductFeedTrack totalSize={totalSize + RAIL_HEIGHT}>
+        <ProductFeedRailRow size={RAIL_HEIGHT}>
+          <CategoryRail
+            selectedCategory={selectedCategory}
+            onSelectCategory={setSelectedCategory}
+          />
+        </ProductFeedRailRow>
         {virtualRows.map((row) => (
           <ProductFeedGridRow
             key={row.index}
-            start={row.start}
+            start={row.start + RAIL_HEIGHT}
             size={row.size}
             columnCount={columnCount}
           >

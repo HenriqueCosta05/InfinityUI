@@ -28,7 +28,7 @@ See `docs/PRD.md` for full context.
 
 ## Phase 3 — Depth & Polish
 
-- [ ] Nested virtualization: category rail inside infinite product feed
+- [x] Nested virtualization: category rail inside infinite product feed
 - [ ] Suspense boundaries per data chunk + streaming skeleton fallbacks
 - [ ] Error boundaries per section
 - [ ] Perf HUD (dev-only toggle): FPS, render count, commit timing

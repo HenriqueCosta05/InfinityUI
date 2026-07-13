@@ -18,6 +18,17 @@ export const ProductFeedTrack = styled(Box, {
   width: "100%",
 }));
 
+export const ProductFeedRailRow = styled(Box, {
+  name: "ProductFeedRailRow",
+  shouldForwardProp: (prop) => prop !== "size",
+})<{ size: number }>(({ theme, size }) => ({
+  position: "sticky",
+  top: 0,
+  height: size,
+  zIndex: 1,
+  backgroundColor: theme.palette.background.default,
+}));
+
 export const ProductFeedGridRow = styled(Box, {
   name: "ProductFeedGridRow",
   shouldForwardProp: (prop) =>
