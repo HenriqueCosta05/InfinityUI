@@ -47,7 +47,15 @@ export const SettingsPanel = ({ open, onClose }: SettingsPanelProps) => {
       onClose={onClose}
       data-testid="settings-panel"
     >
-      <Typography variant="h6" sx={{ p: 2 }}>
+      <Typography
+        variant="h6"
+        sx={{
+          py: 3,
+          pr: 3,
+          pl: "88px",
+          borderBottom: "1px solid rgba(255,255,255,0.08)",
+        }}
+      >
         {t("settings.title")}
       </Typography>
       <SettingsPanelViewport

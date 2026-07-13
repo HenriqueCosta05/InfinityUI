@@ -1,5 +1,5 @@
 import Box from "@mui/material/Box";
-import { styled } from "@mui/material/styles";
+import { alpha, styled } from "@mui/material/styles";
 
 export const ProductFeedViewport = styled(Box, { name: "ProductFeedViewport" })(
   {
@@ -12,11 +12,14 @@ export const ProductFeedViewport = styled(Box, { name: "ProductFeedViewport" })(
 export const ProductFeedTrack = styled(Box, {
   name: "ProductFeedTrack",
   shouldForwardProp: (prop) => prop !== "totalSize",
-})<{ totalSize: number }>(({ totalSize }) => ({
+})<{ totalSize: number }>(({ theme, totalSize }) => ({
   position: "relative",
   height: totalSize,
   width: "100%",
+  margin: theme.spacing(10, 0),
 }));
+
+const FAB_CLEARANCE = 88;
 
 export const ProductFeedRailRow = styled(Box, {
   name: "ProductFeedRailRow",
@@ -26,7 +29,16 @@ export const ProductFeedRailRow = styled(Box, {
   top: 0,
   height: size,
   zIndex: 1,
-  backgroundColor: theme.palette.background.default,
+  display: "flex",
+  alignItems: "center",
+  gap: theme.spacing(2),
+  backgroundColor: alpha(theme.palette.background.default, 0.72),
+  backdropFilter: "blur(20px) saturate(160%)",
+  WebkitBackdropFilter: "blur(20px) saturate(160%)",
+  borderBottom: `1px solid ${alpha("#ffffff", 0.06)}`,
+  padding: theme.spacing(1, 3),
+  paddingInlineStart: FAB_CLEARANCE,
+  boxSizing: "border-box",
 }));
 
 export const ProductFeedGridRow = styled(Box, {
@@ -42,7 +54,8 @@ export const ProductFeedGridRow = styled(Box, {
     height: size,
     display: "grid",
     gridTemplateColumns: `repeat(${columnCount}, 1fr)`,
-    gap: theme.spacing(1),
+    gap: theme.spacing(5),
+    padding: theme.spacing(0, 5),
     boxSizing: "border-box",
   }),
 );

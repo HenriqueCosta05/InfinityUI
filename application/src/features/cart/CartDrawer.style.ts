@@ -1,5 +1,5 @@
 import Box from "@mui/material/Box";
-import { styled } from "@mui/material/styles";
+import { alpha, styled } from "@mui/material/styles";
 
 export const CartDrawerViewport = styled(Box, { name: "CartDrawerViewport" })({
   flex: 1,
@@ -28,7 +28,11 @@ export const CartDrawerRow = styled(Box, {
   display: "flex",
   alignItems: "center",
   gap: theme.spacing(1),
-  padding: theme.spacing(0, 2),
+  padding: theme.spacing(0, 3),
   boxSizing: "border-box",
-  borderBottom: `1px solid ${theme.palette.divider}`,
+  borderBottom: `1px solid ${alpha("#ffffff", 0.06)}`,
+  transition: theme.transitions.create("background-color", { duration: 150 }),
+  "&:hover": {
+    backgroundColor: alpha(theme.palette.primary.main, 0.06),
+  },
 }));

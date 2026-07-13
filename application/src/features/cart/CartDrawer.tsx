@@ -48,7 +48,14 @@ export const CartDrawer = ({ open, onClose }: CartDrawerProps) => {
       data-testid="cart-drawer"
     >
       <Stack sx={{ width: 360, height: "100%" }}>
-        <Typography variant="h6" sx={{ p: 2 }}>
+        <Typography
+          variant="h6"
+          sx={{
+            p: 3,
+            borderBottom: (theme) =>
+              `1px solid ${theme.palette.mode === "dark" ? "rgba(255,255,255,0.08)" : theme.palette.divider}`,
+          }}
+        >
           {t("cart.title", { count: totalItems })}
         </Typography>
         <CartDrawerViewport

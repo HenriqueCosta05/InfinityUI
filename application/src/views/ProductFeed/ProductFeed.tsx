@@ -3,6 +3,7 @@ import Skeleton from "@mui/material/Skeleton";
 import { CategoryRail } from "@/components/CategoryRail/CategoryRail";
 import { ProductCell } from "@/components/ProductCell/ProductCell";
 import { TOTAL_PRODUCTS } from "@/data/productChunkCache";
+import { Search } from "@/features/search/Search";
 import { useGridVirtualizer } from "@/hooks/useGridVirtualizer";
 import {
   ProductFeedGridRow,
@@ -32,6 +33,7 @@ export const ProductFeed = () => {
     >
       <ProductFeedTrack totalSize={totalSize + RAIL_HEIGHT}>
         <ProductFeedRailRow size={RAIL_HEIGHT}>
+          <Search />
           <CategoryRail
             selectedCategory={selectedCategory}
             onSelectCategory={setSelectedCategory}
@@ -47,7 +49,15 @@ export const ProductFeed = () => {
             {row.itemIndices.map((index) => (
               <Suspense
                 key={index}
-                fallback={<Skeleton variant="rectangular" height="100%" />}
+                fallback={
+                  <Skeleton
+                    variant="rectangular"
+                    height="100%"
+                    sx={{
+                      borderRadius: (theme) => `${theme.shape.borderRadius}px`,
+                    }}
+                  />
+                }
               >
                 <ProductCell index={index} />
               </Suspense>

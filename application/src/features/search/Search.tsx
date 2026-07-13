@@ -84,11 +84,13 @@ export const Search = () => {
         <TextField
           fullWidth
           size="small"
+          variant="standard"
           value={query}
           onChange={(event) => setQuery(event.target.value)}
           placeholder={t("search.placeholder")}
           slotProps={{
             input: {
+              disableUnderline: true,
               startAdornment: (
                 <InputAdornment position="start">
                   <SearchIcon fontSize="small" />

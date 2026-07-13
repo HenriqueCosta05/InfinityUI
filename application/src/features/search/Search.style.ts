@@ -1,31 +1,54 @@
 import Box from "@mui/material/Box";
-import { styled } from "@mui/material/styles";
+import { alpha, styled } from "@mui/material/styles";
 
-const BAR_HEIGHT = 64;
+const BAR_MARGIN = 16;
+export const SEARCH_CONTENT_OFFSET = 72;
 
 export const SearchBar = styled(Box, { name: "SearchBar" })(({ theme }) => ({
-  position: "fixed",
-  top: 0,
-  left: 0,
-  right: 0,
-  height: BAR_HEIGHT,
   display: "flex",
   alignItems: "center",
-  padding: theme.spacing(0, 2),
-  backgroundColor: theme.palette.background.paper,
-  borderBottom: `1px solid ${theme.palette.divider}`,
-  zIndex: theme.zIndex.appBar,
+  minWidth: 200,
+  flex: "0 1 320",
+  height: 40,
+  padding: theme.spacing(0, 1.5),
+  borderRadius: 999,
+  backgroundColor: alpha(theme.palette.background.paper, 0.5),
+  backdropFilter: "blur(16px) saturate(160%)",
+  WebkitBackdropFilter: "blur(16px) saturate(160%)",
+  border: `1px solid ${alpha("#ffffff", 0.08)}`,
+  boxShadow: `0 2px 8px ${alpha("#000000", 0.15)}`,
+  transition: theme.transitions.create(["border-color", "box-shadow"], {
+    duration: 200,
+  }),
+  "&:focus-within": {
+    borderColor: alpha(theme.palette.primary.main, 0.4),
+    boxShadow: `0 2px 12px ${alpha("#000000", 0.2)}, 0 0 0 2px ${alpha(theme.palette.primary.main, 0.1)}`,
+  },
+  "& .MuiOutlinedInput-notchedOutline": {
+    border: "none",
+  },
+  "& .MuiInputBase-root": {
+    backgroundColor: "transparent",
+  },
 }));
 
 export const SearchOverlay = styled(Box, { name: "SearchOverlay" })(
   ({ theme }) => ({
     position: "fixed",
-    top: BAR_HEIGHT,
-    left: 0,
-    right: 0,
-    bottom: 0,
-    backgroundColor: theme.palette.background.default,
-    zIndex: theme.zIndex.appBar - 1,
+    top: SEARCH_CONTENT_OFFSET,
+    left: BAR_MARGIN,
+    right: BAR_MARGIN,
+    bottom: BAR_MARGIN,
+    maxWidth: 640,
+    marginInline: "auto",
+    borderRadius: theme.shape.borderRadius * 2,
+    backgroundColor: alpha(theme.palette.background.paper, 0.8),
+    backdropFilter: "blur(24px) saturate(180%)",
+    WebkitBackdropFilter: "blur(24px) saturate(180%)",
+    border: `1px solid ${alpha("#ffffff", 0.1)}`,
+    boxShadow: `0 16px 48px ${alpha("#000000", 0.45)}`,
+    overflow: "hidden",
+    zIndex: theme.zIndex.modal - 1,
     display: "flex",
     flexDirection: "column",
   }),
@@ -51,11 +74,12 @@ export const SearchResultsTrack = styled(Box, {
 export const SearchResultRow = styled(Box, {
   name: "SearchResultRow",
   shouldForwardProp: (prop) => prop !== "start" && prop !== "size",
-})<{ start: number; size: number }>(({ start, size }) => ({
+})<{ start: number; size: number }>(({ theme, start, size }) => ({
   position: "absolute",
   top: start,
   left: 0,
   width: "100%",
   height: size,
+  padding: theme.spacing(1, 2),
   boxSizing: "border-box",
 }));
